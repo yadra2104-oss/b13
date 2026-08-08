@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Техногенні небезпеки та їхні наслідки — Лекція з БЖД | Анікушин Р.С.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800;900&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1116; --bg2:#11161d; --panel:#151c24; --panel2:#18202a;
+  --line:#28323d; --line2:#33404d;
+  --txt:#e8e6df; --mut:#9aa7b1; --dim:#67737e;
+  --amber:#ffb31a; --yellow:#ffd43b; --red:#ff4b3a; --teal:#3fd0c9; --green:#7bd88f; --blue:#5aa9e6;
+  --paper:#f1ecdf; --ink:#161a1e;
+  --mono:'IBM Plex Mono',monospace; --disp:'Unbounded',sans-serif; --body:'IBM Plex Sans',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:var(--body);font-size:16px;line-height:1.65;overflow-x:hidden}
+::selection{background:var(--amber);color:#101418}
+h1,h2,h3,h4{font-family:var(--disp);font-weight:800;line-height:1.15;letter-spacing:-.01em}
+img{display:block;max-width:100%}
+button{font-family:inherit;cursor:pointer}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--mono)}
+.hazard{height:10px;background:repeating-linear-gradient(45deg,var(--yellow) 0 14px,#101418 14px 28px)}
+.hazard.thin{height:6px}
+
+/* noise */
+.noise{position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.05;
+background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='120' height='120'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/></filter><rect width='120' height='120' filter='url(%23n)' opacity='0.7'/></svg>")}
+
+/* progress */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;background:rgba(255,179,26,.12);z-index:120}
+.progress span{display:block;height:100%;width:0;background:var(--amber);box-shadow:0 0 10px rgba(255,179,26,.7)}
+
+/* ticker */
+.ticker{background:#0a0d10;border-bottom:1px solid var(--line);overflow:hidden;position:relative}
+.ticker::before{content:"LIVE";position:absolute;left:0;top:0;bottom:0;display:flex;align-items:center;padding:0 12px;background:var(--red);color:#fff;font:600 11px/1 var(--mono);letter-spacing:.2em;z-index:2}
+.ticker-track{display:flex;width:max-content;animation:tick 46s linear infinite;padding:9px 0}
+.ticker-track span{font:500 12px/1 var(--mono);letter-spacing:.12em;color:#cdd6de;white-space:nowrap;text-transform:uppercase}
+.ticker-track em{color:var(--amber);font-style:normal;padding:0 14px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* hero */
+.hero{position:relative;background:
+ radial-gradient(900px 400px at 85% -10%, rgba(255,179,26,.08), transparent 60%),
+ radial-gradient(700px 500px at -5% 110%, rgba(63,208,201,.06), transparent 60%),
+ var(--bg);
+ border-bottom:1px solid var(--line);overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(120,140,160,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(120,140,160,.05) 1px,transparent 1px);background-size:44px 44px;pointer-events:none}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px dashed var(--line);position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:10px;font:600 12px/1.3 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.brand .tri{width:26px;height:26px;flex:none}
+.topbar .date{font:500 12px/1 var(--mono);color:var(--dim);letter-spacing:.1em}
+.hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:48px;padding:64px 0 56px;position:relative;z-index:2}
+.eyebrow{font:600 12px/1 var(--mono);letter-spacing:.32em;text-transform:uppercase;color:var(--amber);display:flex;align-items:center;gap:12px;margin-bottom:26px}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--amber)}
+.hero h1{font-size:clamp(2rem,4.6vw,3.6rem);font-weight:900;text-transform:uppercase}
+.hero h1 .l2{display:block;color:transparent;-webkit-text-stroke:1.5px var(--amber);font-weight:800;font-size:.72em;margin-top:6px}
+.hero-sub{margin-top:22px;max-width:56ch;color:var(--mut);font-size:1.03rem}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.chip{font:500 12px/1 var(--mono);letter-spacing:.08em;padding:8px 12px;border:1px solid var(--line2);color:#cfd8df;background:rgba(255,255,255,.02)}
+.chip.hl{border-color:var(--amber);color:var(--amber)}
+
+/* console */
+.console{background:linear-gradient(180deg,#141b23,#0f141b);border:1px solid var(--line2);box-shadow:0 30px 60px rgba(0,0,0,.45);position:relative}
+.console::before,.console::after{content:"";position:absolute;width:14px;height:14px;border-color:var(--amber);border-style:solid}
+.console::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
+.console::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+.console-head{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);font:600 11px/1 var(--mono);letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 8px var(--green);animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.25}}
+.console-clock{font:600 30px/1 var(--mono);color:var(--amber);padding:18px 18px 6px;letter-spacing:.06em}
+.console-date{font:500 11px/1 var(--mono);letter-spacing:.2em;color:var(--dim);text-transform:uppercase;padding:0 18px 16px;border-bottom:1px dashed var(--line)}
+.console-rows{padding:8px 0}
+.crow{display:flex;justify-content:space-between;gap:14px;padding:9px 18px;font-size:.86rem}
+.crow+.crow{border-top:1px solid rgba(40,50,61,.5)}
+.crow b{font-weight:600;color:var(--txt);text-align:right}
+.crow span{color:var(--dim);font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;padding-top:2px}
+.console-status{border-top:1px solid var(--line);padding:12px 18px;display:grid;gap:8px}
+.st{display:flex;align-items:center;gap:10px;font:500 12px/1 var(--mono);letter-spacing:.1em;color:var(--mut)}
+.st i{width:7px;height:7px;border-radius:50%;flex:none}
+.st .ok{background:var(--green);box-shadow:0 0 6px var(--green)}
+.st .wn{background:var(--amber);box-shadow:0 0 6px var(--amber);animation:blink 2s infinite}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:100;background:rgba(13,17,22,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav-in::-webkit-scrollbar{display:none}
+.nav a{font:600 11px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--mut);padding:16px 16px;border-bottom:2px solid transparent;white-space:nowrap;transition:color .2s,border-color .2s}
+.nav a:hover{color:var(--txt)}
+.nav a.act{color:var(--amber);border-color:var(--amber)}
+.nav a b{color:var(--dim);font-weight:500;margin-right:6px}
+
+/* sections */
+section{padding:76px 0;position:relative}
+.sec-head{margin-bottom:36px}
+.sec-idx{display:inline-block;font:600 12px/1 var(--mono);letter-spacing:.28em;color:var(--acc,var(--amber));border:1px solid currentColor;padding:7px 12px;margin-bottom:16px;text-transform:uppercase}
+.sec-head h2{font-size:clamp(1.5rem,3.2vw,2.3rem);text-transform:uppercase;max-width:26ch}
+.sec-lead{margin-top:14px;color:var(--mut);max-width:72ch}
+
+.panel{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);position:relative}
+.panel.tk::before,.panel.tk::after{content:"";position:absolute;width:12px;height:12px;border-color:var(--acc,var(--amber));border-style:solid}
+.panel.tk::before{top:-1px;left:-1px;border-width:2px 0 0 2px}
+.panel.tk::after{bottom:-1px;right:-1px;border-width:0 2px 2px 0}
+.pad{padding:24px}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+@media(max-width:960px){.grid3{grid-template-columns:1fr 1fr}.grid4{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.hero-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.grid3,.grid4{grid-template-columns:1fr}}
+
+.kicker{font:600 11px/1 var(--mono);letter-spacing:.26em;text-transform:uppercase;color:var(--acc,var(--amber));margin-bottom:12px}
+.h3{font-size:1.05rem;font-weight:600;font-family:var(--body);letter-spacing:0;margin-bottom:10px}
+.muted{color:var(--mut)}
+.small{font-size:.85rem}
+
+/* reveal */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}.reveal.d4{transition-delay:.32s}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--bg2)}
+.stat{padding:26px 22px;border-right:1px solid var(--line);position:relative;overflow:hidden}
+.stat:last-child{border-right:0}
+.stat .num{font:800 clamp(1.8rem,3.4vw,2.6rem)/1 var(--disp);color:var(--amber)}
+.stat .num sup{font-size:.45em;color:var(--mut)}
+.stat .lbl{margin-top:10px;font:500 11px/1.5 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+@media(max-width:860px){.stats{grid-template-columns:1fr 1fr}.stat:nth-child(2){border-right:0}.stat:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+
+/* plan */
+.plan{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border:1px solid var(--line);background:var(--bg2);margin-top:34px}
+.plan .st{display:block;padding:18px 16px;border-right:1px solid var(--line);transition:background .2s}
+.plan .st:hover{background:rgba(255,179,26,.05)}
+.plan .st b{font:800 1.3rem/1 var(--disp);color:var(--acc,var(--amber))}
+.plan .st p{font-size:.78rem;color:var(--mut);margin-top:8px;line-height:1.45}
+.plan .st em{display:block;font:600 10px/1 var(--mono);letter-spacing:.16em;color:var(--dim);margin-top:10px;font-style:normal;text-transform:uppercase}
+@media(max-width:960px){.plan{grid-template-columns:1fr 1fr 1fr}.plan .st{border-bottom:1px solid var(--line)}}
+@media(max-width:620px){.plan{grid-template-columns:1fr 1fr}}
+
+/* PNF cards */
+.pnf{padding:22px;display:flex;flex-direction:column;gap:12px;transition:transform .25s,border-color .25s,box-shadow .25s}
+.pnf:hover{transform:translateY(-5px);border-color:var(--acc);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.pnf .ico{width:44px;height:44px;display:grid;place-items:center;border:1px solid var(--acc);color:var(--acc)}
+.pnf h4{font-size:.98rem;text-transform:uppercase}
+.pnf .tag{font:600 10px/1 var(--mono);letter-spacing:.2em;color:var(--acc);text-transform:uppercase}
+.pnf p{font-size:.86rem;color:var(--mut)}
+.pnf .ft{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);font-size:.78rem;color:var(--dim)}
+.pnf .ft b{color:#d7dee5;font-weight:600}
+
+/* accordion */
+.acc{border:1px solid var(--line);background:var(--bg2)}
+.acc-item+.acc-item{border-top:1px solid var(--line)}
+.acc-head{width:100%;display:flex;align-items:center;gap:16px;background:none;border:0;color:var(--txt);padding:18px 20px;text-align:left;font:600 .95rem/1.4 var(--body);transition:background .2s}
+.acc-head:hover{background:rgba(255,255,255,.02)}
+.acc-head .n{font:600 11px/1 var(--mono);color:var(--acc);letter-spacing:.1em;flex:none}
+.acc-head .ar{margin-left:auto;flex:none;width:10px;height:10px;border-right:2px solid var(--acc);border-bottom:2px solid var(--acc);transform:rotate(45deg);transition:transform .3s}
+.acc-item.open .ar{transform:rotate(225deg)}
+.acc-body{max-height:0;overflow:hidden;transition:max-height .45s ease}
+.acc-body div{padding:0 20px 20px 52px;color:var(--mut);font-size:.9rem}
+
+/* tabs */
+.tabs{display:flex;gap:0;border:1px solid var(--line);border-bottom:0;background:var(--bg2)}
+.tab{flex:1;background:none;border:0;color:var(--mut);padding:15px 10px;font:600 12px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;border-bottom:2px solid transparent;transition:.2s}
+.tab.act{color:var(--amber);border-color:var(--amber);background:rgba(255,179,26,.06)}
+.tab-panel{display:none;border:1px solid var(--line);background:var(--bg2);padding:26px}
+.tab-panel.act{display:block}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:.88rem}
+.tbl th{font:600 10.5px/1.4 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--dim);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line2)}
+.tbl td{padding:11px 12px;border-top:1px solid rgba(40,50,61,.55);vertical-align:top;color:#d6dde3}
+.tbl tr:hover td{background:rgba(255,255,255,.02)}
+.tbl .u{font-family:var(--mono);color:var(--amber);white-space:nowrap}
+.tbl-wrap{overflow-x:auto}
+
+/* med note */
+.med{border:1px solid rgba(255,75,58,.4);background:rgba(255,75,58,.06);padding:18px 20px;display:flex;gap:16px;margin-top:20px}
+.med .x{flex:none;width:34px;height:34px;border:1px solid var(--red);color:var(--red);display:grid;place-items:center;font:800 18px/1 var(--disp)}
+.med b{color:#ffb3aa;font-family:var(--mono);font-size:11px;letter-spacing:.2em;text-transform:uppercase;display:block;margin-bottom:5px}
+.med p{font-size:.87rem;color:#e8d8d4}
+
+/* slider lab */
+.lab{border:1px solid var(--line);background:linear-gradient(180deg,#131a22,#0f151c);padding:26px}
+.lab-top{display:flex;flex-wrap:wrap;align-items:baseline;gap:18px;margin-bottom:18px}
+.lab-top .val{font:800 2.4rem/1 var(--disp);color:var(--amber)}
+.lab-top .val small{font-size:.4em;color:var(--mut);font-weight:600}
+.zone{font:600 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;padding:8px 12px;border:1px solid currentColor}
+input[type=range]{-webkit-appearance:none;width:100%;height:4px;background:linear-gradient(90deg,var(--green),var(--yellow),#ff9f43,var(--red));outline:none;margin:14px 0 6px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;background:var(--amber);border:3px solid #101418;box-shadow:0 0 0 2px var(--amber);cursor:grab}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;background:var(--amber);border:3px solid #101418;border-radius:0;box-shadow:0 0 0 2px var(--amber);cursor:grab}
+.range-scale{display:flex;justify-content:space-between;font:500 10px/1 var(--mono);color:var(--dim);letter-spacing:.06em}
+.fx{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.fx .cell{border:1px solid var(--line);padding:14px 16px;background:rgba(0,0,0,.2)}
+.fx .cell b{font:600 10px/1 var(--mono);letter-spacing:.2em;color:var(--dim);text-transform:uppercase;display:block;margin-bottom:7px}
+.fx .cell p{font-size:.88rem}
+.dp-bar{height:10px;background:#0b0f13;border:1px solid var(--line);margin-top:20px;position:relative}
+.dp-bar span{position:absolute;inset:0;width:30%;background:var(--amber);transition:width .3s,background .3s}
+@media(max-width:680px){.fx{grid-template-columns:1fr}}
+
+/* dose cards */
+.dose{padding:18px;border:1px solid var(--line);background:var(--bg2);transition:transform .25s,border-color .25s}
+.dose:hover{transform:translateY(-4px);border-color:var(--teal)}
+.dose .sym{font:800 1.7rem/1 var(--disp);color:var(--teal)}
+.dose .nm{font:600 11px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#cfd8df;margin-top:8px}
+.dose p{font-size:.8rem;color:var(--mut);margin-top:8px}
+
+/* levels */
+.levels{display:grid;grid-template-columns:repeat(6,1fr);gap:0;border:1px solid var(--line);counter-reset:lv}
+.lv{padding:20px 16px;border-right:1px solid var(--line);position:relative;overflow:hidden;background:var(--bg2);transition:background .25s}
+.lv:last-child{border-right:0}
+.lv:hover{background:rgba(255,75,58,.07)}
+.lv b{font:800 1.6rem/1 var(--disp);color:transparent;-webkit-text-stroke:1px var(--red)}
+.lv h4{font-size:.82rem;margin-top:10px;text-transform:uppercase;font-weight:600}
+.lv p{font-size:.76rem;color:var(--mut);margin-top:7px;line-height:1.5}
+@media(max-width:960px){.levels{grid-template-columns:1fr 1fr 1fr}.lv{border-bottom:1px solid var(--line)}}
+@media(max-width:620px){.levels{grid-template-columns:1fr}}
+
+/* ruina cards */
+.ruina{padding:20px;text-align:left}
+.ruina .pc{font:800 1.5rem/1 var(--disp)}
+.ruina .bar{height:6px;background:#0b0f13;border:1px solid var(--line);margin:12px 0}
+.ruina .bar span{display:block;height:100%;background:currentColor}
+.ruina p{font-size:.8rem;color:var(--mut)}
+.ruina.r1{color:var(--yellow)}.ruina.r2{color:#ff9f43}.ruina.r3{color:var(--red)}.ruina.r4{color:#ff2e63}
+.ruina h4{font-size:.9rem;text-transform:uppercase;color:var(--txt)}
+
+/* cases */
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.case{border:1px solid var(--line);background:var(--bg2);overflow:hidden;transition:transform .25s,border-color .25s}
+.case:hover{transform:translateY(-5px);border-color:var(--red)}
+.case-img{height:190px;overflow:hidden;position:relative}
+.case-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(13,17,22,.9))}
+.case-img img{width:100%;height:100%;object-fit:cover;animation:kenburns 16s ease-in-out infinite alternate}
+.case:nth-child(2) .case-img img{animation-delay:-4s}
+.case:nth-child(3) .case-img img{animation-delay:-8s}
+.case:nth-child(4) .case-img img{animation-delay:-12s}
+@keyframes kenburns{from{transform:scale(1) translate(0,0)}to{transform:scale(1.14) translate(-2%,2%)}}
+.case-img .yr{position:absolute;left:14px;bottom:12px;z-index:2;font:800 1rem/1 var(--disp);color:var(--yellow);background:rgba(13,17,22,.85);border:1px solid var(--yellow);padding:7px 10px}
+.case-bd{padding:20px}
+.case-bd h4{font-size:1rem;text-transform:uppercase;margin-bottom:8px}
+.case-bd p{font-size:.86rem;color:var(--mut)}
+.case-bd .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.case-bd .chips span{font:500 10px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;border:1px solid var(--line2);padding:6px 9px;color:#cfd8df}
+@media(max-width:860px){.cases{grid-template-columns:1fr}}
+
+/* transport */
+.tr{display:flex;align-items:center;gap:14px;padding:15px 18px;border:1px solid var(--line);background:var(--bg2);font-size:.9rem;transition:border-color .2s,transform .2s}
+.tr:hover{border-color:var(--amber);transform:translateX(4px)}
+.tr .tt{font:800 1rem/1 var(--disp);color:var(--yellow);flex:none;width:26px}
+.tr b{font-weight:600}
+.tr span{color:var(--mut);font-size:.83rem}
+
+/* diamonds */
+.cls-grid{display:grid;grid-template-columns:repeat(3,72px);gap:26px;justify-content:center;padding:14px 6px}
+.dia{width:72px;height:72px;transform:rotate(45deg);border:2px solid #444;background:#1a2129;display:grid;place-items:center;cursor:pointer;transition:border-color .25s,box-shadow .25s,transform .25s;margin:6px}
+.dia i{transform:rotate(-45deg);font:800 1.35rem/1 var(--disp);font-style:normal;color:#fff}
+.dia:hover,.dia.sel{border-color:var(--dc,var(--amber));box-shadow:0 0 22px color-mix(in srgb,var(--dc,var(--amber)) 55%,transparent);transform:rotate(45deg) scale(1.08)}
+.cls-detail{border:1px solid var(--line);background:var(--bg2);padding:24px;min-height:280px}
+.cls-detail .big{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.cls-detail .badge{width:46px;height:46px;transform:rotate(45deg);border:2px solid var(--dc,var(--amber));display:grid;place-items:center;flex:none}
+.cls-detail .badge i{transform:rotate(-45deg);font:800 1.1rem/1 var(--disp);font-style:normal}
+.cls-detail h4{font-size:1.02rem;text-transform:uppercase}
+.cls-detail dl{display:grid;gap:10px;margin-top:14px}
+.cls-detail dt{font:600 10px/1 var(--mono);letter-spacing:.22em;color:var(--dim);text-transform:uppercase;margin-bottom:3px}
+.cls-detail dd{font-size:.9rem;color:#d6dde3}
+.cls-note{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:.82rem;color:var(--mut)}
+
+/* ADR plate */
+.adr-row{display:flex;flex-wrap:wrap;gap:22px;align-items:flex-start}
+.plate{width:190px;background:linear-gradient(180deg,#ff9d1c,#ff8a00);border:3px solid #101418;color:#101418;flex:none;box-shadow:0 12px 30px rgba(0,0,0,.45)}
+.plate .row{padding:12px 14px;text-align:center;font:600 1.55rem/1 var(--mono);letter-spacing:.1em}
+.plate .row+.row{border-top:3px solid #101418}
+.plate .lab{display:block;font:600 8.5px/1 var(--mono);letter-spacing:.3em;margin-bottom:4px;opacity:.65}
+.sub-btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.sbtn{background:none;border:1px solid var(--line2);color:#cfd8df;padding:9px 13px;font:600 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;transition:.2s}
+.sbtn:hover{border-color:var(--amber);color:var(--amber)}
+.sbtn.sel{background:var(--amber);border-color:var(--amber);color:#101418}
+
+/* hydro */
+.sim{border:1px solid var(--line);background:linear-gradient(180deg,#0f1820,#0d141b);padding:26px}
+.sim-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:28px}
+@media(max-width:900px){.sim-grid{grid-template-columns:1fr}}
+.sim-out{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.out{border:1px solid var(--line);background:rgba(0,0,0,.25);padding:13px 15px}
+.out b{display:block;font:600 10px/1 var(--mono);letter-spacing:.2em;color:var(--dim);text-transform:uppercase;margin-bottom:7px}
+.out .v{font:800 1.35rem/1 var(--disp);color:var(--teal)}
+.out .v small{font-size:.55em;color:var(--mut);font-weight:600}
+.sim-cat{margin-top:16px;font:600 11px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;padding:9px 13px;border:1px solid currentColor;display:inline-block}
+.wavebox{border:1px solid var(--line);background:linear-gradient(180deg,#0a141c,#081018);overflow:hidden}
+#waveScale{transform-box:view-box;transform-origin:50% 100%;transition:transform .4s ease}
+#waveMove{animation:wavemove 5.5s linear infinite}
+@keyframes wavemove{to{transform:translateX(-640px)}}
+.dam-wall{fill:#2c3742;stroke:#3d4a57;stroke-width:1.5}
+
+/* quiz */
+.sec-quiz{background:var(--paper);color:var(--ink)}
+.sec-quiz .sec-idx{color:#b03a2e;border-color:#b03a2e}
+.sec-quiz .sec-lead{color:#5b564a}
+.q-card{background:#fffdf6;border:1px solid #d9d2bf;box-shadow:8px 8px 0 rgba(22,26,30,.12);padding:30px;max-width:760px;margin:0 auto}
+.q-dots{display:flex;gap:6px;margin-bottom:20px;flex-wrap:wrap}
+.q-dots i{width:22px;height:6px;background:#d9d2bf;transition:.3s}
+.q-dots i.cur{background:#b03a2e}
+.q-dots i.done{background:#161a1e}
+.q-meta{font:600 11px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;color:#b03a2e;margin-bottom:10px}
+.q-text{font:600 1.2rem/1.45 var(--body);margin-bottom:20px}
+.q-opt{display:block;width:100%;text-align:left;background:#fffdf6;border:1px solid #c9c0a8;padding:13px 16px;margin-bottom:9px;font:500 .95rem/1.4 var(--body);color:var(--ink);transition:.18s}
+.q-opt:hover:not(:disabled){border-color:#161a1e;transform:translateX(4px)}
+.q-opt:disabled{cursor:default}
+.q-opt.good{background:#e4f2e4;border-color:#2e7d43;color:#1c5530}
+.q-opt.bad{background:#fbe4e1;border-color:#b03a2e;color:#8f2d22}
+.q-ex{display:none;border-left:3px solid #b03a2e;background:#f6f0e0;padding:13px 16px;margin-top:16px;font-size:.88rem}
+.q-ex.show{display:block}
+.q-foot{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:14px}
+.btn{background:var(--amber);color:#101418;font:600 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;padding:12px 20px;border:1px solid var(--amber);transition:.2s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 rgba(255,179,26,.35)}
+.btn.dark{background:#161a1e;color:#f1ecdf;border-color:#161a1e}
+.btn.dark:hover{box-shadow:4px 4px 0 rgba(22,26,30,.3)}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.q-score{text-align:center;padding:20px 0}
+.q-score .big{font:900 3.4rem/1 var(--disp);color:#b03a2e}
+.q-score .verdict{font:600 13px/1 var(--mono);letter-spacing:.24em;text-transform:uppercase;margin:14px 0 22px}
+
+/* glossary flip */
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.flip{perspective:1000px;height:150px;background:none;border:0;padding:0;text-align:left}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .55s;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border:1px solid var(--line);padding:18px;display:flex;flex-direction:column;justify-content:center}
+.face.f{background:var(--bg2)}
+.face.f b{font:600 1rem/1.3 var(--body);color:var(--txt)}
+.face.f span{font:500 10px/1 var(--mono);letter-spacing:.22em;color:var(--dim);text-transform:uppercase;margin-top:10px}
+.face.b{background:var(--amber);color:#16181c;transform:rotateY(180deg);font-size:.82rem;line-height:1.5;border-color:var(--amber)}
+
+/* footer */
+footer{border-top:1px solid var(--line);background:#0a0d10}
+.em-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--line);margin:36px 0}
+.em{padding:22px 18px;border-right:1px solid var(--line);text-align:center;transition:background .25s}
+.em:last-child{border-right:0}
+.em:hover{background:rgba(255,75,58,.08)}
+.em b{font:800 1.8rem/1 var(--disp);color:var(--red)}
+.em span{display:block;font:500 10px/1.5 var(--mono);letter-spacing:.14em;color:var(--mut);text-transform:uppercase;margin-top:8px}
+@media(max-width:760px){.em-grid{grid-template-columns:1fr 1fr 1fr}.em{border-bottom:1px solid var(--line)}}
+.foot-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;padding:22px 0 30px;border-top:1px dashed var(--line);font:500 12px/1.6 var(--mono);color:var(--dim);letter-spacing:.06em}
+.foot-bot b{color:var(--amber)}
+
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+  .ticker-track{transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="progress"><span id="pbar"></span></div>
+<div class="noise" aria-hidden="true"></div>
+
+<!-- ticker -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track" id="tickerTrack">
+    <span>СЛУХАЙ! Сигнал ЦЗ «Увага всім» — сирени протягом 3 хвилин <em>◆</em> 101 — пожежно-рятувальна служба <em>◆</em> 103 — швидка медична допомога <em>◆</em> 112 — єдиний номер екстрених служб <em>◆</em> Хлор важчий за повітря — ховайтесь на верхніх поверхах <em>◆</em> Аміак легший за повітря — ховайтесь у підвалах <em>◆</em> ΔР &gt; 100 кПа — повне руйнування споруд <em>◆</em> 9 класів небезпечних вантажів за ДОПНВ <em>◆</em>&nbsp;</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="wrap">
+    <div class="topbar">
+      <div class="brand">
+        <svg class="tri" viewBox="0 0 24 24" fill="none"><path d="M12 2 L23 21 H1 Z" stroke="#ffd43b" stroke-width="1.6"/><path d="M12 9 v5" stroke="#ffd43b" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.1" fill="#ffd43b"/></svg>
+        Безпека життєдіяльності · Медичний коледж
+      </div>
+      <div class="date">Субота · 08.08.2026</div>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">Лекційне заняття · Модуль «Надзвичайні ситуації техногенного характеру»</div>
+        <h1>
+          <span class="scr" data-text="ТЕХНОГЕННІ">ТЕХНОГЕННІ</span>
+          <span class="scr l2" data-text="НЕБЕЗПЕКИ">НЕБЕЗПЕКИ</span>
+        </h1>
+        <p class="hero-sub">Типологія аварій на потенційно-небезпечних об’єктах: вражаючі фактори фізичної та хімічної дії, промислові катастрофи, небезпечні події на транспорті та гідродинамічні аварії — і що має знати медичний працівник, коли лунає сирена.</p>
+        <div class="hero-meta">
+          <span class="chip hl">Лекція № 4</span>
+          <span class="chip">ІІІ курс · «Медсестринство»</span>
+          <span class="chip">80 хвилин</span>
+          <span class="chip">Практика: тренажер ΔP · симуляція хвилі прориву · тест</span>
+        </div>
+      </div>
+
+      <aside class="console reveal d1" aria-label="Панель заняття">
+        <div class="console-head"><span>Пульт лекції</span><span style="display:flex;align-items:center;gap:8px"><i class="dot"></i>Трансляція</span></div>
+        <div class="console-clock" id="clock">--:--:--</div>
+        <div class="console-date">Київський час · навчальна доба</div>
+        <div class="console-rows">
+          <div class="crow"><span>Дисципліна</span><b>Безпека життєдіяльності</b></div>
+          <div class="crow"><span>Тема</span><b>Техногенні небезпеки та їхні наслідки</b></div>
+          <div class="crow"><span>Аудиторія</span><b>3 курс, медичний коледж</b></div>
+          <div class="crow"><span>Викладач</span><b>Анікушин Роман Сергійович</b></div>
+        </div>
+        <div class="console-status">
+          <div class="st"><i class="ok"></i>Радіаційний фон — у нормі</div>
+          <div class="st"><i class="wn"></i>Хімічний моніторинг — спостереження</div>
+          <div class="st"><i class="wn"></i>Гідротехнічні об’єкти — контроль</div>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <div class="hazard"></div>
+</header>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="wrap nav-in">
+    <a href="#s0" data-sec="s0"><b>00</b>План</a>
+    <a href="#s1" data-sec="s1"><b>01</b>Генезис небезпек</a>
+    <a href="#s2" data-sec="s2"><b>02</b>Вражаючі фактори</a>
+    <a href="#s3" data-sec="s3"><b>03</b>Аварії і катастрофи</a>
+    <a href="#s4" data-sec="s4"><b>04</b>Транспорт</a>
+    <a href="#s5" data-sec="s5"><b>05</b>Гідродинаміка</a>
+    <a href="#s6" data-sec="s6"><b>06</b>Тест</a>
+    <a href="#s7" data-sec="s7"><b>07</b>Глосарій</a>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ 00 PLAN ============ -->
+<section id="s0" style="--acc:var(--amber);padding-top:60px">
+  <div class="wrap">
+    <div class="stats reveal">
+      <div class="stat"><div class="num"><span data-count="9">0</span></div><div class="lbl">класів небезпечних вантажів</div></div>
+      <div class="stat"><div class="num"><span data-count="5">0</span></div><div class="lbl">типів потенційно-небезпечних об’єктів</div></div>
+      <div class="stat"><div class="num"><span data-count="100">0</span><sup>+</sup></div><div class="lbl">кПа — поріг повного руйнування</div></div>
+      <div class="stat"><div class="num">1986</div><div class="lbl">рік Чорнобильської катастрофи</div></div>
+    </div>
+
+    <div class="plan reveal d1">
+      <a class="st" href="#s1"><b>01</b><p>Генезис і механізм впливу техногенних небезпек</p><em>15 хв</em></a>
+      <a class="st" href="#s2"><b>02</b><p>Вражаючі фактори: класифікація та одиниці виміру</p><em>20 хв</em></a>
+      <a class="st" href="#s3"><b>03</b><p>Аварії, катастрофи, рівні та руйнування</p><em>15 хв</em></a>
+      <a class="st" href="#s4"><b>04</b><p>Транспорт і небезпечні вантажі</p><em>15 хв</em></a>
+      <a class="st" href="#s5"><b>05</b><p>Гідродинамічні небезпеки</p><em>10 хв</em></a>
+      <a class="st" href="#s6"><b>06</b><p>Перевірка знань — тест</p><em>5 хв</em></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 01 GENESIS ============ -->
+<section id="s1" style="--acc:var(--amber)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-idx">Розділ 01</span>
+      <h2>Техногенні небезпеки за генезисом і механізмом впливу</h2>
+      <p class="sec-lead"><strong style="color:var(--txt)">Техногенна небезпека</strong> — небезпека для людини та довкілля, що виникає внаслідок виробничої діяльності людей і експлуатації технічних об’єктів. Її джерело — неконтрольоване вивільнення енергії або речовини з техногенного джерела.</p>
+    </div>
+
+    <div class="grid3" style="margin-bottom:22px">
+      <div class="panel tk pad reveal">
+        <div class="kicker">Генезис (походження)</div>
+        <p class="small muted">На відміну від природних, техногенні небезпеки породжені <b style="color:var(--txt)">техносферою</b> — частиною середовища, перетвореною людською діяльністю. Ймовірність їх зростає зі старінням обладнання, перевантаженням систем і помилками персоналу.</p>
+      </div>
+      <div class="panel tk pad reveal d1">
+        <div class="kicker">Механізм впливу</div>
+        <p class="small muted">Дві принципові форми ураження: <b style="color:var(--txt)">енергетична</b> (механічна, термічна, радіаційна, електромагнітна енергія) та <b style="color:var(--txt)">масообмінна</b> (викид хімічно небезпечних речовин у повітря, воду, ґрунт).</p>
+      </div>
+      <div class="panel tk pad reveal d2">
+        <div class="kicker">Особливості</div>
+        <p class="small muted">Раптовість початку, каскадний розвиток (одна аварія тягне іншу), комбінована дія кількох факторів, тривалі наслідки — радіаційні, хімічні, психологічні.</p>
+      </div>
+    </div>
+
+    <div class="grid2" style="margin-bottom:34px">
+      <div class="panel pad reveal">
+        <div class="kicker" style="color:var(--yellow)">Аварія</div>
+        <p class="small muted"><b style="color:var(--txt)">Аварія</b> — небезпечна подія техногенного характеру, що сталася на виробництві, транспорті чи іншому об’єкті й спричинила порушення виробничого процесу, вихід з ладу обладнання, ушкодження споруд — <b style="color:var(--txt)">без масової загибелі людей</b>.</p>
+      </div>
+      <div class="panel pad reveal d1">
+        <div class="kicker" style="color:var(--red)">Катастрофа</div>
+        <p class="small muted"><b style="color:var(--txt)">Катастрофа</b> — велика за масштабом аварія, що спричинила <b style="color:var(--txt)">загибель людей</b>, значні матеріальні збитки та тяжкі екологічні наслідки; виходить за межі можливостей об’єкта щодо ліквідації.</p>
+      </div>
+    </div>
+
+    <div class="kicker reveal" style="margin-bottom:14px">Типи потенційно-небезпечних об’єктів (ПНО)</div>
+    <div class="grid3">
+      <div class="panel tk pnf reveal">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="2.2"/><path d="M12 3a9 9 0 0 1 7.8 4.5l-3.5 2A5 5 0 0 0 12 7V3z"/><path d="M4.2 7.5A9 9 0 0 0 3 12c0 1.7.5 3.3 1.3 4.7l3.5-2A5 5 0 0 1 7 12c0-1 .3-2 .8-2.8L4.2 7.5z"/><path d="M12 21a9 9 0 0 1-4-1l0-4a5 5 0 0 0 8 0l0 4a9 9 0 0 1-4 1z"/></svg></div>
+        <span class="tag">Тип А</span><h4>Радіаційно-небезпечні</h4>
+        <p>АЕС, дослідницькі реактори, сховища ядерного палива та радіоактивних відходів.</p>
+        <div class="ft"><b>Аварія:</b> розгерметизація, розплавлення активної зони → іонізуюче випромінювання, радіоактивне забруднення. <b>Приклад:</b> Чорнобиль, 1986.</div>
+      </div>
+      <div class="panel tk pnf reveal d1">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 3h6M10 3v5L4.6 17.5A2.5 2.5 0 0 0 6.8 21h10.4a2.5 2.5 0 0 0 2.2-3.5L14 8V3"/><path d="M7.5 15h9" /></svg></div>
+        <span class="tag">Тип Б</span><h4>Хімічно-небезпечні</h4>
+        <p>Хімічні виробництва, водоочисні станції (хлор), холодильні комбінати (аміак), склади мінеральних добрив.</p>
+        <div class="ft"><b>Аварія:</b> викид сильнодіючих отруйних речовин (СДОР) → зараження повітря, води, ґрунту.</div>
+      </div>
+      <div class="panel tk pnf reveal d2">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg></div>
+        <span class="tag">Тип В</span><h4>Пожежо- та вибухонебезпечні</h4>
+        <p>НПЗ, газо- і нафтогони, паливні склади, склади боєприпасів, борошномельні та вугільні підприємства (пил вибухає!).</p>
+        <div class="ft"><b>Аварія:</b> вибух, пожежа → повітряна ударна хвиля, термічне ураження, уламки.</div>
+      </div>
+      <div class="panel tk pnf reveal">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M2 12c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M2 17c2-2 4-2 6 0s4 2 6 0 4-2 6 0"/><path d="M4 7h16M7 4h10"/></svg></div>
+        <span class="tag">Тип Г</span><h4>Гідродинамічно-небезпечні</h4>
+        <p>Греблі ГЕС, водосховища, ставків-охолоджувачів, водозабори, магістральні канали.</p>
+        <div class="ft"><b>Аварія:</b> прорив споруди → хвиля прориву, катастрофічне затоплення. <b>Детально:</b> розділ 05.</div>
+      </div>
+      <div class="panel tk pnf reveal d1">
+        <div class="ico"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="1.5" y="6" width="12" height="9" rx="1"/><path d="M13.5 9h4l3 3v3h-3"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg></div>
+        <span class="tag">Тип Д</span><h4>Транспортні комунікації</h4>
+        <p>Автомобільний, залізничний, водний, повітряний, трубопровідний транспорт, що перевозить небезпечні вантажі.</p>
+        <div class="ft"><b>Аварія:</b> ДТП, сходження, аварії з розливом вантажу → фактори залежать від речовини. <b>Детально:</b> розділ 04.</div>
+      </div>
+      <div class="panel pad reveal d2" style="border-style:dashed">
+        <div class="kicker">Запам’ятай</div>
+        <p class="small muted"><b style="color:var(--amber)">Потенційно-небезпечний об’єкт (ПНО)</b> — об’єкт, на якому використовуються, виробляються, переробляються, зберігаються або транспортуються небезпечні речовини чи енергія, аварія на якому може спричинити загибель людей, ураження та забруднення довкілля понад допустимі норми.</p>
+      </div>
+    </div>
+
+    <div style="margin-top:34px" class="reveal">
+      <div class="kicker" style="margin-bottom:12px">Типологія аварій за механізмом виникнення</div>
+      <div class="acc">
+        <div class="acc-item">
+          <button class="acc-head"><span class="n">01</span>Аварії з вибухом<span class="ar"></span></button>
+          <div class="acc-body"><div>Миттєве вивільнення енергії стиснених газів, парів або вибухових речовин. Утворюється повітряна ударна хвиля з надлишковим тиском ΔP, уламки, часто вторинна пожежа. Типові джерела: газоповітряні суміші, котли, апарати під тиском, борошняний і вугільний пил.</div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-head"><span class="n">02</span>Аварії з пожежею<span class="ar"></span></button>
+          <div class="acc-body"><div>Відкритий вогонь, іскри, підвищена температура, токсичні продукти горіння (передусім чадний газ CO — головний «вбивця» при пожежах). Пожежа може спровокувати вибухи сусідніх ємностей («ефект доміно»).</div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-head"><span class="n">03</span>Аварії з викидом СДОР<span class="ar"></span></button>
+          <div class="acc-body"><div>Розгерметизація ємностей і трубопроводів з хлором, аміаком, кислотами. Утворюється заражене хмаро-пляма: первинна хмара (миттєве випаровування) і вторинна (повільне випаровування з розливу). Глибина зони зараження залежить від токсичності, кількості речовини, метеоумов.</div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-head"><span class="n">04</span>Радіаційні аварії<span class="ar"></span></button>
+          <div class="acc-body"><div>Порушення меж утримання радіоактивних речовин: опромінення персоналу і населення, радіоактивне забруднення території. Ключові нукліди: йод-131 (щитоподібна залоза), цезій-137 (м’язи, довготривале забруднення), стронцій-90 (кістки).</div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-head"><span class="n">05</span>Обвалення конструкцій<span class="ar"></span></button>
+          <div class="acc-body"><div>Втрата міцності несучих елементів через перевантаження, корозію, помилки проєктування, вибух чи пожежу. Результат — деформації, провали перекриттів, обвалення будівель з людьми всередині; основний уражаючий фактор — механічна енергія падаючих конструкцій.</div></div>
+        </div>
+        <div class="acc-item">
+          <button class="acc-head"><span class="n">06</span>Транспортні аварії<span class="ar"></span></button>
+          <div class="acc-body"><div>Зіткнення, сходження з рейок, падіння, перекидання, посадка поза злітною смугою. Якщо перевозиться небезпечний вантаж — аварія набуває хімічного, пожежного або радіаційного характеру далеко за межами транспортної артерії.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard thin"></div>
+
+<!-- ============ 02 FACTORS ============ -->
+<section id="s2" style="--acc:var(--teal)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-idx">Розділ 02</span>
+      <h2>Вражаючі фактори: класифікація, номенклатура, одиниці виміру</h2>
+      <p class="sec-lead">Вражаючий фактор — складова техногенної небезпеки, що безпосередньо діє на людину, об’єкти та довкілля. За природою дії розрізняють фактори <b style="color:var(--txt)">фізичної</b> та <b style="color:var(--txt)">хімічної</b> дії.</p>
+    </div>
+
+    <div class="reveal">
+      <div class="tabs" role="tablist">
+        <button class="tab act" data-tab="phys">Фізична дія</button>
+        <button class="tab" data-tab="chem">Хімічна дія</button>
+      </div>
+
+      <!-- PHYS -->
+      <div class="tab-panel act" data-panel="phys">
+        <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Вражаючий фактор</th><th>Природа</th><th>Головний параметр</th><th>Одиниці виміру</th></tr></thead>
+          <tbody>
+            <tr><td><b>Повітряна ударна хвиля</b></td><td class="muted">Механічна</td><td class="muted">Надлишковий тиск ΔP у фронті хвилі</td><td class="u">кПа · Па</td></tr>
+            <tr><td><b>Уламки, обвалення</b></td><td class="muted">Механічна</td><td class="muted">Кінетична енергія, маса конструкцій</td><td class="u">Дж · т</td></tr>
+            <tr><td><b>Термічне поле, пожежа</b></td><td class="muted">Теплова</td><td class="muted">Температура; густина теплового потоку</td><td class="u">°C · кВт/м²</td></tr>
+            <tr><td><b>Іонізуюче випромінювання</b></td><td class="muted">Радіаційна</td><td class="muted">Активність; дози опромінення</td><td class="u">Бк · Гр · Зв</td></tr>
+            <tr><td><b>Електромагнітне поле</b></td><td class="muted">ЕМ-енергія</td><td class="muted">Напруженість поля; густина потоку</td><td class="u">В/м · Вт/м²</td></tr>
+            <tr><td><b>Шум, вібрація</b></td><td class="muted">Акустична</td><td class="muted">Рівень звукового тиску</td><td class="u">дБ</td></tr>
+            <tr><td><b>Лазерне / світлове випромінювання</b></td><td class="muted">Оптична</td><td class="muted">Енергетична експозиція</td><td class="u">Дж/см²</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <!-- lab -->
+        <div class="lab" style="margin-top:24px">
+          <div class="kicker" style="color:var(--amber)">Навчальний тренажер · дія ударної хвилі</div>
+          <div class="lab-top">
+            <div class="val">ΔP = <span id="dpVal">30</span><small> кПа</small></div>
+            <div class="zone" id="dpZone" style="color:#ff9f43">Зона руйнувань</div>
+          </div>
+          <input type="range" id="dpRange" min="1" max="120" value="30" aria-label="Надлишковий тиск ударної хвилі, кілопаскалі">
+          <div class="range-scale"><span>1 кПа</span><span>10 · скло</span><span>30 · будівлі</span><span>50 · промислові</span><span>120 кПа</span></div>
+          <div class="dp-bar"><span id="dpBar" style="width:25%"></span></div>
+          <div class="fx">
+            <div class="cell"><b>Будівлі та споруди</b><p id="dpB">Часткове руйнування дахів, вікон, перегородок</p></div>
+            <div class="cell"><b>Людина</b><p id="dpP">Контузії середнього ступеня, травми уламками</p></div>
+          </div>
+        </div>
+
+        <div style="margin-top:24px">
+          <div class="kicker" style="color:var(--teal)">Номенклатура радіаційних величин</div>
+          <div class="grid4">
+            <div class="dose reveal"><div class="sym">Бк</div><div class="nm">Бекерель · активність</div><p>1 розпад ядра за секунду. Характеризує джерело випромінювання.</p></div>
+            <div class="dose reveal d1"><div class="sym">Гр</div><div class="nm">Грей · поглинена доза</div><p>Енергія, поглинута речовиною: 1 Гр = 1 Дж/кг. Застаріла одиниця — рад (1 Гр = 100 рад).</p></div>
+            <div class="dose reveal d2"><div class="sym">Зв</div><div class="nm">Зіверт · еквівалентна доза</div><p>Поглинена доза × коефіцієнт якості випромінювання. Оцінює біологічний ефект. 1 Зв = 100 бер.</p></div>
+            <div class="dose reveal d3"><div class="sym">Зв/г</div><div class="nm">Потужність дози</div><p>Доза за одиницю часу — ключовий показник розвідки місцевості: мкЗв/год, мГр/год.</p></div>
+          </div>
+          <p class="small muted" style="margin-top:14px">Історична одиниця експозиційної дози — <b style="color:var(--txt)">рентген (Р)</b>; системна — Кл/кг. Види іонізуючих випромінювань: α (затримується аркушем паперу, небезпечне всередині організму), β (кілька мм тканини), γ і нейтронне (глибоке проникнення, потрібен захист свинцем/бетоном/водою).</p>
+        </div>
+      </div>
+
+      <!-- CHEM -->
+      <div class="tab-panel" data-panel="chem">
+        <p class="small muted" style="max-width:80ch">Хімічні вражаючі фактори — <b style="color:var(--txt)">сильнодіючі отруйні речовини (СДОР)</b> та інші токсиканти. Кількісна міра: концентрація у повітрі <b class="mono" style="color:var(--teal)">мг/м³</b>, у воді — мг/л, токсодоза — мг·хв/м³, а також LD₅₀ (медіанна летальна доза, мг/кг) і LC₅₀ (медіанна летальна концентрація).</p>
+        <div class="tbl-wrap" style="margin-top:16px">
+        <table class="tbl">
+          <thead><tr><th>Група за механізмом дії</th><th>Представники</th><th>Клінічна мішень</th></tr></thead>
+          <tbody>
+            <tr><td><b>Задушливі</b></td><td class="muted">Хлор, фосген, оксиди азоту</td><td class="muted">Дихальні шляхи, набряк легень (може бути відстроченим!)</td></tr>
+            <tr><td><b>Загальноотруйні</b></td><td class="muted">Чадний газ CO, синильна кислота HCN</td><td class="muted">Гіпоксія тканин, блокада гемоглобіну та дихальних ферментів</td></tr>
+            <tr><td><b>Задушливі + загальноотруйні</b></td><td class="muted">Аміак, сірководень H₂S</td><td class="muted">Комбінована дія: подразнення + системна гіпоксія</td></tr>
+            <tr><td><b>Подразнювальні</b></td><td class="muted">Тумани кислот і лугів, аміак</td><td class="muted">Шкіра, слизові оболонки, очі</td></tr>
+            <tr><td><b>Нейротропні</b></td><td class="muted">Фосфорорганічні сполуки</td><td class="muted">Нервова система, судоми, параліч дихання</td></tr>
+          </tbody>
+        </table>
+        </div>
+
+        <div class="grid2" style="margin-top:22px">
+          <div class="panel pad">
+            <div class="kicker" style="color:var(--green)">Хлор · Cl₂</div>
+            <ul class="small muted" style="list-style:none;display:grid;gap:8px">
+              <li>▸ зеленувато-жовтий газ, різкий запах хлорки</li>
+              <li>▸ <b style="color:var(--green)">важчий за повітря</b> → стелиться по землі, накопичується в підвалах, нижніх поверхах, ярах</li>
+              <li>▸ уражає дихальні шляхи; набряк легень може розвинутись через 4–12 годин</li>
+            </ul>
+          </div>
+          <div class="panel pad">
+            <div class="kicker" style="color:var(--blue)">Аміак · NH₃</div>
+            <ul class="small muted" style="list-style:none;display:grid;gap:8px">
+              <li>▸ безбарвний газ із різким запахом нашатирного спирту</li>
+              <li>▸ <b style="color:var(--blue)">легший за повітря</b> → піднімається, накопичується у верхніх поверхах</li>
+              <li>▸ сильний подразник очей і дихальних шляхів, небезпечний при високих концентраціях</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="med">
+          <div class="x">+</div>
+          <div><b>Медичний акцент · перша допомога при хімічному ураженні</b>
+          <p>Винос потерпілого із зони зараження (у засобах захисту!), зняття забрудненого одягу, промивання шкіри й очей великою кількістю води (при хлорі — шкіру можна обробити 2% розчином соди), свіже повітря, спокій і тепло. При підозрі на ураження хлором — обов’язкове медичне спостереження до 24 год через ризик відстроченого набряку легень. Штучне дихання — тільки апаратне або «рот у рот» із захистом рятувальника.</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard thin"></div>
+
+<!-- ============ 03 ACCIDENTS ============ -->
+<section id="s3" style="--acc:var(--red)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-idx">Розділ 03</span>
+      <h2>Промислові аварії та катастрофи. Рівні, руйнування, наслідки</h2>
+      <p class="sec-lead">Масштаб аварії визначає рівень сил і засобів, необхідних для її ліквідації, — від чергової зміни цеху до міжнародної допомоги.</p>
+    </div>
+
+    <div class="kicker reveal" style="margin-bottom:12px">Рівні виробничих аварій за масштабом</div>
+    <div class="levels reveal">
+      <div class="lv"><b>I</b><h4>Локальна</h4><p>Межі одного агрегата, верстата, приміщення. Ліквідує персонал зміни.</p></div>
+      <div class="lv"><b>II</b><h4>Об’єктова</h4><p>У межах території підприємства. Залучаються аварійні команди об’єкта.</p></div>
+      <div class="lv"><b>III</b><h4>Місцева</h4><p>Поширюється на житлові квартали міста. Сили ЦЗ міста.</p></div>
+      <div class="lv"><b>IV</b><h4>Регіональна</h4><p>У межах області, регіону. Ресурси регіону, евакуація населення.</p></div>
+      <div class="lv"><b>V</b><h4>Державна</h4><p>Кілька регіонів, значні жертви та збитки. Ресурси держави.</p></div>
+      <div class="lv"><b>VI</b><h4>Транскордонна</h4><p>Виходить за межі країни. Міжнародне сповіщення і допомога.</p></div>
+    </div>
+
+    <div class="kicker reveal" style="margin:34px 0 12px">Ступені руйнування будівель і споруд</div>
+    <div class="grid4">
+      <div class="panel ruina r1 reveal"><h4>Слабке</h4><div class="pc">до 30%</div><div class="bar"><span style="width:30%"></span></div><p>Тріщини штукатурки, пошкодження вікон і дверей. Відновлюється поточним ремонтом.</p></div>
+      <div class="panel ruina r2 reveal d1"><h4>Середнє</h4><div class="pc">30–60%</div><div class="bar"><span style="width:60%"></span></div><p>Руйнування дахів, перегородок, частини перекриттів; тріщини у стінах. Часткове відновлення можливе.</p></div>
+      <div class="panel ruina r3 reveal d2"><h4>Сильне</h4><div class="pc">60–90%</div><div class="bar"><span style="width:90%"></span></div><p>Руйнування несучих стін і перекриттів, деформації каркаса. Відновлення, як правило, недоцільне.</p></div>
+      <div class="panel ruina r4 reveal d3"><h4>Повне</h4><div class="pc">понад 90%</div><div class="bar"><span style="width:100%"></span></div><p>Суцільне обвалення всіх елементів, завали. При ΔP ≥ 100 кПа — повне руйнування навіть промислових будівель.</p></div>
+    </div>
+
+    <div class="grid2" style="margin-top:26px">
+      <div class="panel pad reveal">
+        <div class="kicker" style="color:var(--red)">Пошкодження енергосистем</div>
+        <ul class="small muted" style="list-style:none;display:grid;gap:9px">
+          <li>▸ обриви ЛЕП, руйнування трансформаторних підстанцій → знеструмлення («блекаут»)</li>
+          <li>▸ зупинка насосів водопостачання, вентиляції, медичного обладнання без резервного живлення</li>
+          <li>▸ небезпека ураження струмом на уламках і в зонах затоплення</li>
+          <li>▸ втрата зв’язку та систем оповіщення у найкритичніший момент</li>
+        </ul>
+      </div>
+      <div class="panel pad reveal d1">
+        <div class="kicker" style="color:var(--red)">Пошкодження інженерних і технологічних мереж</div>
+        <ul class="small muted" style="list-style:none;display:grid;gap:9px">
+          <li>▸ <b style="color:var(--txt)">газопроводи</b> — вибухопожежонебезпека розривів, повторні осередки</li>
+          <li>▸ <b style="color:var(--txt)">водопровід</b> — нестача води для гасіння пожеж і потреб населення</li>
+          <li>▸ <b style="color:var(--txt)">тепломережі</b> — окроп, замерзання будівель узимку</li>
+          <li>▸ <b style="color:var(--txt)">каналізація</b> — біологічне забруднення, ризик інфекцій</li>
+          <li>▸ <b style="color:var(--txt)">технологічні трубопроводи</b> — розлив агресивних речовин, залишковий тиск</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="kicker reveal" style="margin:38px 0 14px">Хрестоматійні катастрофи</div>
+    <div class="cases">
+      <article class="case reveal">
+        <div class="case-img"><img src="https://picsum.photos/seed/chornobyl-reactor-industrial/700/420" alt="Зона відчуження Чорнобильської АЕС"><span class="yr">26.04.1986</span></div>
+        <div class="case-bd"><h4>Чорнобильська АЕС, Україна</h4>
+        <p>Вибух і руйнування 4-го енергоблока, викид радіонуклідів. Евакуація Прип’яті та понад 350 тис. осіб із 30-км зони відчуження. Найбільша техногенна катастрофа в історії людства.</p>
+        <div class="chips"><span>радіаційна</span><span>транскордонний рівень</span><span>йод-131 · цезій-137</span></div></div>
+      </article>
+      <article class="case reveal d1">
+        <div class="case-img"><img src="https://picsum.photos/seed/bhopal-chemical-plant/700/420" alt="Хімічне виробництво"><span class="yr">03.12.1984</span></div>
+        <div class="case-bd"><h4>Бхопал, Індія</h4>
+        <p>Викид близько 40 тонн метилізоціанату на заводі Union Carbide. Тисячі загиблих у першу ніч, сотні тисяч уражених. Класичний приклад хімічної катастрофи в густонаселеному місті.</p>
+        <div class="chips"><span>хімічна</span><span>СДОР</span><span>міський рівень</span></div></div>
+      </article>
+      <article class="case reveal">
+        <div class="case-img"><img src="https://picsum.photos/seed/fukushima-coast-wave/700/420" alt="Узбережжя після цунамі"><span class="yr">11.03.2011</span></div>
+        <div class="case-bd"><h4>Фукусіма-1, Японія</h4>
+        <p>Землетрус і цунамі знеструмили системи охолодження реакторів; водневі вибухи зруйнували будівлі блоків. Приклад каскадної аварії: природна подія запускає техногенну.</p>
+        <div class="chips"><span>радіаційна</span><span>каскадний розвиток</span><span>втрачене охолодження</span></div></div>
+      </article>
+      <article class="case reveal d1">
+        <div class="case-img"><img src="https://picsum.photos/seed/kramatorsk-apartment-block/700/420" alt="Житловий будинок"><span class="yr">1980-ті</span></div>
+        <div class="case-bd"><h4>Краматорськ, Україна</h4>
+        <p>Ампула з цезієм-137 потрапила в стіну житлового будинку; мешканці роками зазнавали хронічного опромінення, були випадки лейкозу. Урок: радіаційна небезпека може бути невидимою і «побутовою».</p>
+        <div class="chips"><span>радіаційна</span><span>приховане джерело</span><span>хронічне опромінення</span></div></div>
+      </article>
+    </div>
+
+    <div class="med reveal">
+      <div class="x">+</div>
+      <div><b>Медичний акцент · структура санітарних втрат</b>
+      <p>При великих техногенних аваріях медичні наслідки формують: механічні травми (синдром тривалого стискання в завалах), опіки, гострі отруєння, променева хвороба (гостра — від 1 Зв короткочасного опромінення), а також відстрочені ефекти — онкопатологія, психологічні розлади. Саме тому медичне сортування та евакуація починаються з перших хвилин.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard thin"></div>
+
+<!-- ============ 04 TRANSPORT ============ -->
+<section id="s4" style="--acc:var(--yellow)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-idx">Розділ 04</span>
+      <h2>Небезпечні події на транспорті. Перевезення небезпечних речовин</h2>
+      <p class="sec-lead">Транспорт — «рухомий» потенційно-небезпечний об’єкт: аварія тут відбувається там, де її не чекають, часто поза захисними зонами.</p>
+    </div>
+
+    <div class="grid2" style="margin-bottom:30px">
+      <div>
+        <div class="kicker reveal" style="margin-bottom:12px">Види транспортних небезпек</div>
+        <div style="display:grid;gap:10px">
+          <div class="tr reveal"><span class="tt">01</span><div><b>Автомобільний</b> — найбільша кількість подій; ДТП, перекидання цистерн, пожежі.<br><span>Типові події: зіткнення, з’їзд з дороги, загоряння.</span></div></div>
+          <div class="tr reveal d1"><span class="tt">02</span><div><b>Залізничний</b> — головний перевізник небезпечних вантажів у цистернах.<br><span>Типові події: сходження з рейок, зіткнення поїздів, розгерметизація котлів.</span></div></div>
+          <div class="tr reveal d2"><span class="tt">03</span><div><b>Водний</b> — танкери, хімовози; загроза забруднення акваторій.<br><span>Типові події: посадка на мілину, зіткнення, розлив нафти.</span></div></div>
+          <div class="tr reveal d3"><span class="tt">04</span><div><b>Повітряний</b> — рідкісні, але з найтяжчими наслідками події.<br><span>Типові події: аварії при зльоті/посадці, руйнування вантажу.</span></div></div>
+          <div class="tr reveal d4"><span class="tt">05</span><div><b>Трубопровідний</b> — магістральні газо- і нафтогони під тиском.<br><span>Типові події: розрив труби, струменеві пожежі, вибухи газоповітряної суміші.</span></div></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="kicker reveal" style="margin-bottom:12px">Вимоги до транспортування небезпечних речовин</div>
+        <div class="panel tk pad reveal d1">
+          <ul class="small muted" style="list-style:none;display:grid;gap:10px">
+            <li>▸ дотримання <b style="color:var(--txt)">ДОПНВ (ADR)</b> — Європейської угоди про міжнародне дорожнє перевезення небезпечних вантажів</li>
+            <li>▸ спеціальна підготовка водія та <b style="color:var(--txt)">свідоцтво про допуск</b> транспортного засобу</li>
+            <li>▸ справні цистерни, кріплення вантажу, засоби аварійного реагування та пожежогасіння в комплекті</li>
+            <li>▸ погоджений маршрут <b style="color:var(--txt)">в об’їзд густонаселених територій</b>; заборона зупинок у населених пунктах</li>
+            <li>▸ обмеження швидкості, дистанції; заборона руху за складних метеоумов</li>
+            <li>▸ транспортні документи та <b style="color:var(--txt)">аварійна картка</b> з алгоритмом дій при аварії</li>
+            <li>▸ обов’язкове маркування: таблички, знаки небезпеки, помаранчеві інформаційні таблиці</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADR plate -->
+    <div class="grid2" style="margin-bottom:30px">
+      <div class="reveal">
+        <div class="kicker" style="margin-bottom:12px">Інформаційна таблиця зразка ДОПНВ</div>
+        <div class="adr-row">
+          <div class="plate" aria-label="Помаранчева таблиця з КЕН та номером ООН">
+            <div class="row"><span class="lab">КЕН · ідентифікація небезпеки</span><span id="kenVal">268</span></div>
+            <div class="row"><span class="lab">№ ООН · номер речовини</span><span id="unVal">1017</span></div>
+          </div>
+          <div style="flex:1;min-width:240px">
+            <div class="sub-btns" id="subBtns"></div>
+            <p class="small muted" id="subDec">КЕН 268: токсичний газ (2→6) із їдкою (корозійною) дією (8).</p>
+            <p class="cls-note">Перша цифра КЕН — <b style="color:var(--txt)">основний вид небезпеки</b>: 2 — гази, 3 — легкозаймисті рідини, 4 — легкозаймисті тверді речовини, 5 — окиснювачі, 6 — токсичні, 8 — корозійні. Подвоєння цифри — підвищена небезпека; літера «X» — заборона контакту з водою.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 9 classes -->
+      <div class="reveal d1">
+        <div class="kicker" style="margin-bottom:12px">9 класів небезпечних вантажів — обери знак</div>
+        <div class="grid2" style="gap:14px;grid-template-columns:auto 1fr">
+          <div class="cls-grid" id="clsGrid"></div>
+          <div class="cls-detail" id="clsDetail"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="med reveal">
+      <div class="x">+</div>
+      <div><b>Медичний акцент · ти і аварія з небезпечним вантажем</b>
+      <p>Побачивши ДТП з перекинутою цистерною чи помаранчевою таблицею: не наближайся, стій з навітряного боку, запам’ятай номер ООН і зателефонуй 101/112. Перша медична допомога надається лише після виведення потерпілих із зони ураження рятувальниками у захисному спорядженні — ціна помилки «голий рятувальник» — два пацієнти замість одного.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard thin"></div>
+
+<!-- ============ 05 HYDRO ============ -->
+<section id="s5" style="--acc:var(--teal)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-idx">Розділ 05</span>
+      <h2>Гідродинамічні небезпеки та хвиля прориву</h2>
+      <p class="sec-lead">Гідродинамічно-небезпечні об’єкти (ГДНО) утримують величезні запаси потенціальної енергії води. Їх призначення — водопостачання, гідроенергетика, зрошення, захист від повеней, судноплавство і рекреація; основні споруди — греблі, дамби, водозабори, канали.</p>
+    </div>
+
+    <div class="grid2" style="margin-bottom:26px">
+      <div class="panel tk pad reveal">
+        <div class="kicker" style="color:var(--teal)">Причини виникнення гідродинамічних аварій</div>
+        <ul class="small muted" style="list-style:none;display:grid;gap:9px">
+          <li>▸ <b style="color:var(--txt)">гідрологічні</b> — перелив води через греблю при повенях і паводках, прорив хвилі</li>
+          <li>▸ <b style="color:var(--txt)">сейсмічні та геологічні</b> — землетруси, зсуви, карст</li>
+          <li>▸ <b style="color:var(--txt)">проєктні</b> — помилки розрахунків, недостатня водопропускна спроможність</li>
+          <li>▸ <b style="color:var(--txt)">експлуатаційні</b> — зношеність тіла греблі, порушення режиму експлуатації</li>
+          <li>▸ <b style="color:var(--txt)">антропогенні</b> — диверсії, бойові дії, помилки персоналу</li>
+        </ul>
+      </div>
+      <div class="panel tk pad reveal d1">
+        <div class="kicker" style="color:var(--teal)">Вражаючі фактори хвилі прориву</div>
+        <ul class="small muted" style="list-style:none;display:grid;gap:9px">
+          <li>▸ <b style="color:var(--txt)">гідродинамічний удар</b> — потік води заввишки кілька метрів рухається зі швидкістю до 20–30 км/год і більше</li>
+          <li>▸ <b style="color:var(--txt)">затоплення</b> території шаром води від десятків сантиметрів до десятків метрів, тривалістю від годин до тижнів</li>
+          <li>▸ знесення будівель, техніки, людей; уламки і сміття у потоці</li>
+          <li>▸ <b style="color:var(--txt)">вторинні фактори</b> — короткі замикання та пожежі, забруднення водозаборів, інфекційні ризики, гіпотермія</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- SIM -->
+    <div class="sim reveal">
+      <div class="kicker">Симулятор прориву греблі · навчальна модель v ≈ √(g·H)</div>
+      <div class="sim-grid">
+        <div>
+          <label class="small muted mono" style="letter-spacing:.12em;font-size:11px">ВИСОТА СТОВПА ВОДИ H = <b id="hVal" style="color:var(--teal)">25</b> м</label>
+          <input type="range" id="hRange" min="5" max="80" value="25" aria-label="Висота стовпа води, метрів">
+          <div class="range-scale"><span>5 м</span><span>80 м</span></div>
+
+          <label class="small muted mono" style="letter-spacing:.12em;font-size:11px;margin-top:14px;display:block">ВІДСТАНЬ ДО ОБ’ЄКТА L = <b id="lVal" style="color:var(--teal)">3.0</b> км</label>
+          <input type="range" id="lRange" min="0.5" max="15" step="0.5" value="3" aria-label="Відстань до об'єкта, кілометрів">
+          <div class="range-scale"><span>0,5 км</span><span>15 км</span></div>
+
+          <div class="sim-out">
+            <div class="out"><b>Швидкість хвилі</b><div class="v"><span id="simV">15.7</span> <small>м/с ≈ <span id="simKmh">56</span> км/год</small></div></div>
+            <div class="out"><b>Висота фронту</b><div class="v">≈ <span id="simH">8.8</span> <small>м</small></div></div>
+            <div class="out"><b>Час доходу до об’єкта</b><div class="v">≈ <span id="simT">3.2</span> <small>хв</small></div></div>
+            <div class="out"><b>Глибина зони</b><div class="v"><span id="simD">затоплення</span> <small>значна</small></div></div>
+          </div>
+          <div class="sim-cat" id="simCat" style="color:var(--red)">Руйнівний вплив</div>
+        </div>
+
+        <div class="wavebox">
+          <svg viewBox="0 0 640 220" style="width:100%;display:block" aria-hidden="true">
+            <rect x="0" y="0" width="640" height="220" fill="#081018"/>
+            <line x1="0" y1="219" x2="640" y2="219" stroke="#233" stroke-width="2"/>
+            <g id="waveScale">
+              <g id="waveMove">
+                <path d="M0 140 Q40 100 80 140 T160 140 T240 140 T320 140 T400 140 T480 140 T560 140 T640 140 T720 140 T800 140 T880 140 T960 140 T1040 140 T1120 140 T1200 140 T1280 140 V220 H0 Z" fill="#1d7fa3" opacity=".55"/>
+                <path d="M0 150 Q40 118 80 150 T160 150 T240 150 T320 150 T400 150 T480 150 T560 150 T640 150 T720 150 T800 150 T880 150 T960 150 T1040 150 T1120 150 T1200 150 T1280 150 V220 H0 Z" fill="#39c1d9" opacity=".85"/>
+              </g>
+            </g>
+            <g transform="translate(0,0)">
+              <rect class="dam-wall" x="0" y="20" width="26" height="200"/>
+              <text x="34" y="34" fill="#9aa7b1" font-family="IBM Plex Mono" font-size="11" letter-spacing="2">ГРЕБЛЯ</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <p class="small muted" style="margin-top:16px">Модель спрощена: реальна швидкість залежить від ухилу долини, ширини прорану та шорсткості русла. Але висновок сталий: <b style="color:var(--txt)">часу на евакуацію — хвилини</b>, тому системи раннього оповіщення критичні.</p>
+    </div>
+
+    <div style="margin-top:26px" class="grid2">
+      <div class="panel pad reveal">
+        <div class="kicker" style="color:var(--teal)">Вимоги до розміщення і розвитку ГДНО</div>
+        <ul class="small muted" style="list-style:none;display:grid;gap:9px">
+          <li>▸ заборона розміщення населених пунктів і критичної інфраструктури в зоні можливого катастрофічного затоплення</li>
+          <li>▸ захисні дамби, обвідні канали, водоскиди достатньої пропускної спроможності</li>
+          <li>▸ автоматизований моніторинг стану тіла греблі та рівня води</li>
+          <li>▸ системи раннього оповіщення населення нижче за течією</li>
+          <li>▸ плани евакуації, тренування, визначені безпечні височини</li>
+        </ul>
+      </div>
+      <div class="med reveal d1" style="margin-top:0">
+        <div class="x">+</div>
+        <div><b>Медичний акцент · зона затоплення</b>
+        <p>Основні ураження: утоплення, асфіксія, травми уламками, гіпотермія (навіть у теплу пору вода швидко охолоджує), гострі кишкові інфекції через забруднену воду. Перша допомога при близькому до утоплення — відновлення прохідності дихальних шляхів і дихання, зігрівання, обов’язкова госпіталізація: «вторинне утоплення» може розвинутися через кілька годин.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="hazard"></div>
+
+<!-- ============ 06 QUIZ ============ -->
+<section id="s6" class="sec-quiz">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-idx">Розділ 06</span>
+      <h2 style="color:#161a1e">Контроль знань</h2>
+      <p class="sec-lead">10 запитань за матеріалом лекції. Після кожної відповіді — пояснення. Поріг складання — 7 правильних відповідей.</p>
+    </div>
+    <div class="q-card reveal">
+      <div id="quizArea"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 07 GLOSSARY ============ -->
+<section id="s7" style="--acc:var(--amber)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="sec-idx">Розділ 07</span>
+      <h2>Глосарій лекції</h2>
+      <p class="sec-lead">Натисни на картку, щоб переглянути визначення.</p>
+    </div>
+    <div class="gloss" id="gloss"></div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="hazard" style="margin-top:0"></div>
+    <div class="kicker" style="margin-top:36px;color:var(--red)">Екстрені телефони — знати напам’ять</div>
+    <div class="em-grid">
+      <div class="em"><b>101</b><span>Пожежно-рятувальна служба</span></div>
+      <div class="em"><b>102</b><span>Поліція</span></div>
+      <div class="em"><b>103</b><span>Швидка медична допомога</span></div>
+      <div class="em"><b>104</b><span>Аварійна газова служба</span></div>
+      <div class="em"><b>112</b><span>Єдиний номер екстрених служб</span></div>
+    </div>
+    <div class="foot-bot">
+      <div>Підготував викладач БЖД <b>Анікушин Роман Сергійович</b> · Медичний коледж · 3 курс</div>
+      <div>Безпека життєдіяльності · Тема: Техногенні небезпеки та їхні наслідки · 2026</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+const RM = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- clock ---------- */
+const clockEl = document.getElementById('clock');
+function tickClock(){
+  const d = new Date();
+  clockEl.textContent = d.toLocaleTimeString('uk-UA',{hour12:false});
+}
+tickClock(); setInterval(tickClock,1000);
+
+/* ---------- scramble titles ---------- */
+const CH = '#АБВГДЖЗКМНОПРСТУФХЦЧШЩЮЯ<>/\\0123456789';
+document.querySelectorAll('.scr').forEach((el,ix)=>{
+  const text = el.dataset.text;
+  if(RM){ el.textContent = text; return; }
+  let frame = 0;
+  setTimeout(()=>{
+    const iv = setInterval(()=>{
+      frame++;
+      let out = '';
+      for(let i=0;i<text.length;i++){
+        out += (frame/2.2 > i) ? text[i] : CH[Math.floor(Math.random()*CH.length)];
+      }
+      el.textContent = out;
+      if(frame/2.2 > text.length){ clearInterval(iv); el.textContent = text; }
+    },34);
+  }, 250 + ix*550);
+});
+
+/* ---------- progress bar ---------- */
+const pbar = document.getElementById('pbar');
+addEventListener('scroll',()=>{
+  const h = document.documentElement;
+  pbar.style.width = (h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';
+},{passive:true});
+
+/* ---------- reveal ---------- */
+const ro = new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){ e.target.classList.add('in'); ro.unobserve(e.target); }
+}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>ro.observe(el));
+
+/* ---------- counters ---------- */
+const co = new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting) return;
+  co.unobserve(e.target);
+  e.target.querySelectorAll('[data-count]').forEach(n=>{
+    const target = +n.dataset.count;
+    if(RM){ n.textContent = target; return; }
+    const t0 = performance.now(), dur = 1200;
+    (function step(t){
+      const p = Math.min((t-t0)/dur,1);
+      n.textContent = Math.round(target*(1-Math.pow(1-p,3)));
+      if(p<1) requestAnimationFrame(step);
+    })(t0);
+  });
+}),{threshold:.4});
+document.querySelectorAll('.stats').forEach(el=>co.observe(el));
+
+/* ---------- nav active ---------- */
+const links = document.querySelectorAll('.nav a');
+const so = new IntersectionObserver(es=>es.forEach(e=>{
+  if(e.isIntersecting){
+    links.forEach(a=>a.classList.toggle('act', a.dataset.sec===e.target.id));
+  }
+}),{rootMargin:'-30% 0px -60% 0px'});
+document.querySelectorAll('main section[id]').forEach(s=>so.observe(s));
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('act'));
+  document.querySelectorAll('.tab-panel').forEach(p=>p.classList.remove('act'));
+  b.classList.add('act');
+  document.querySelector(`[data-panel="${b.dataset.tab}"]`).classList.add('act');
+}));
+
+/* ---------- accordion ---------- */
+document.querySelectorAll('.acc-head').forEach(h=>h.addEventListener('click',()=>{
+  const item = h.parentElement, body = item.querySelector('.acc-body');
+  const open = item.classList.contains('open');
+  document.querySelectorAll('.acc-item.open').forEach(o=>{
+    o.classList.remove('open'); o.querySelector('.acc-body').style.maxHeight = 0;
+  });
+  if(!open){ item.classList.add('open'); body.style.maxHeight = body.scrollHeight+'px'; }
+}));
+
+/* ---------- ΔP lab ---------- */
+const dpR = document.getElementById('dpRange');
+function dpInfo(v){
+  if(v<10) return {z:'Відносно безпечна зона', c:'#7bd88f', b:'Дзеленчання шибок, незначні пошкодження', p:'Прямої загрози немає; обережність біля нестійких конструкцій'};
+  if(v<20) return {z:'Зона пошкоджень', c:'#ffd43b', b:'Руйнування скління, легкі пошкодження дахів', p:'Травми уламками скла, легкі контузії'};
+  if(v<40) return {z:'Зона руйнувань', c:'#ff9f43', b:'Часткове руйнування дахів, вікон, перегородок', p:'Контузії середнього ступеня, травми уламками'};
+  if(v<70) return {z:'Зона сильних руйнувань', c:'#ff4b3a', b:'Руйнування стін і перекриттів житлових будинків', p:'Тяжкі травми; потрібні рятувальні роботи в завалах'};
+  return {z:'Катастрофічна зона', c:'#ff2e63', b:'Повне руйнування будівель і промислових споруд', p:'Вкрай тяжкі ураження, масові втрати; робота формувань ЦЗ'};
+}
+function updDp(){
+  const v = +dpR.value, i = dpInfo(v);
+  document.getElementById('dpVal').textContent = v;
+  const z = document.getElementById('dpZone'); z.textContent = i.z; z.style.color = i.c;
+  document.getElementById('dpB').textContent = i.b;
+  document.getElementById('dpP').textContent = i.p;
+  const bar = document.getElementById('dpBar');
+  bar.style.width = Math.min(v/120*100,100)+'%'; bar.style.background = i.c;
+}
+dpR.addEventListener('input',updDp); updDp();
+
+/* ---------- 9 classes ---------- */
+const CLS = [
+ {n:1,name:'Вибухові матеріали',c:'#ff8a3d',ex:'Порох, боєприпаси, піротехніка, детонатори',fx:'Вибух: ударна хвиля, уламки, термічна дія'},
+ {n:2,name:'Гази',c:'#5aa9e6',ex:'Пропан (1978), кисень, хлор (1017) — стиснені та зріджені',fx:'Вибух балонів, отруєння, задуха, обмороження'},
+ {n:3,name:'Легкозаймисті рідини',c:'#ff4b3a',ex:'Бензин (1203), дизпаливо (1202), спирти',fx:'Пожежа, теплове ураження, токсичні продукти горіння'},
+ {n:4,name:'Легкозаймисті тверді речовини',c:'#ff6b6b',ex:'Фосфор, лужні метали, самореактивні речовини',fx:'Займання від тертя/вологості, пожежа'},
+ {n:5,name:'Окиснювачі та пероксиди',c:'#ffd43b',ex:'Пероксид водню, аміачна селітра, перманганати',fx:'Інтенсифікація горіння, вибуховий розклад'},
+ {n:6,name:'Токсичні та інфекційні',c:'#c9d1d9',ex:'Пестициди, ціаніди, медичні біовідходи',fx:'Гострі отруєння, інфікування'},
+ {n:7,name:'Радіоактивні речовини',c:'#f5e042',ex:'Ядерне паливо, медичні ізотопи, джерела випромінювання',fx:'Опромінення, радіоактивне забруднення'},
+ {n:8,name:'Корозійні речовини',c:'#aab4be',ex:'Кислоти, луги, акумуляторний електроліт',fx:'Хімічні опіки шкіри та очей, руйнування конструкцій'},
+ {n:9,name:'Інші небезпечні',c:'#9aa7b1',ex:'Літій-іонні акумулятори, сухий лід, екологічно небезпечні',fx:'Різне: термічне розгіння батарей, асфіксія CO₂'}
+];
+const clsGrid = document.getElementById('clsGrid');
+const clsDetail = document.getElementById('clsDetail');
+CLS.forEach((c,i)=>{
+  const d = document.createElement('button');
+  d.className = 'dia'; d.style.setProperty('--dc', c.c);
+  d.setAttribute('aria-label','Клас '+c.n+': '+c.name);
+  d.innerHTML = '<i>'+c.n+'</i>';
+  d.addEventListener('click',()=>{
+    clsGrid.querySelectorAll('.dia').forEach(x=>x.classList.remove('sel'));
+    d.classList.add('sel');
+    clsDetail.style.setProperty('--dc', c.c);
+    clsDetail.innerHTML =
+      '<div class="big"><div class="badge" style="--dc:'+c.c+'"><i>'+c.n+'</i></div><h4>Клас '+c.n+' — '+c.name+'</h4></div>'+
+      '<dl><div><dt>Типові вантажі</dt><dd>'+c.ex+'</dd></div>'+
+      '<div><dt>Уражаюча дія при аварії</dt><dd>'+c.fx+'</dd></div></dl>'+
+      '<div class="cls-note">Знак небезпеки — ромб 300×300 мм на пакуванні та збільшений на транспортному засобі; цифра класу — у нижньому куті.</div>';
+  });
+  clsGrid.appendChild(d);
+});
+clsGrid.children[0].click();
+
+/* ---------- ADR plate substances ---------- */
+const SUBS = [
+ {name:'Хлор', ken:'268', un:'1017', dec:'КЕН 268: токсичний газ (2→6) із їдкою (корозійною) дією (8).'},
+ {name:'Аміак', ken:'268', un:'1005', dec:'КЕН 268: токсичний газ із корозійною дією. Легший за повітря!'},
+ {name:'Бензин', ken:'33', un:'1203', dec:'КЕН 33: дуже легкозаймиста рідина (температура спалаху нижче 23 °C).'},
+ {name:'Дизпаливо', ken:'30', un:'1202', dec:'КЕН 30: легкозаймиста рідина.'},
+ {name:'Пропан', ken:'23', un:'1978', dec:'КЕН 23: легкозаймистий газ.'}
+];
+const subBtns = document.getElementById('subBtns');
+SUBS.forEach((s,i)=>{
+  const b = document.createElement('button');
+  b.className = 'sbtn'; b.textContent = s.name;
+  b.addEventListener('click',()=>{
+    subBtns.querySelectorAll('.sbtn').forEach(x=>x.classList.remove('sel'));
+    b.classList.add('sel');
+    document.getElementById('kenVal').textContent = s.ken;
+    document.getElementById('unVal').textContent = s.un;
+    document.getElementById('subDec').textContent = s.dec;
+  });
+  subBtns.appendChild(b);
+});
+subBtns.children[0].click();
+
+/* ---------- hydro sim ---------- */
+const hR = document.getElementById('hRange'), lR = document.getElementById('lRange');
+function updSim(){
+  const H = +hR.value, L = +lR.value;
+  const v = Math.sqrt(9.81*H);
+  const wh = 0.35*H;
+  const tMin = (L*1000/v)/60;
+  document.getElementById('hVal').textContent = H;
+  document.getElementById('lVal').textContent = L.toFixed(1);
+  document.getElementById('simV').textContent = v.toFixed(1);
+  document.getElementById('simKmh').textContent = Math.round(v*3.6);
+  document.getElementById('simH').textContent = wh.toFixed(1);
+  document.getElementById('simT').textContent = tMin.toFixed(1);
+  document.getElementById('simD').textContent = wh>4 ? 'катастрофічна' : wh>2 ? 'значна' : 'помірна';
+  const cat = document.getElementById('simCat');
+  let txt, col;
+  if(v<6){txt='Помірний вплив'; col='#7bd88f';}
+  else if(v<11){txt='Сильний вплив'; col='#ffd43b';}
+  else if(v<17){txt='Руйнівний вплив'; col='#ff4b3a';}
+  else {txt='Катастрофічний вплив'; col='#ff2e63';}
+  cat.textContent = txt; cat.style.color = col;
+  document.getElementById('waveScale').style.transform = 'scaleY('+(0.45 + H/80*1.5).toFixed(2)+')';
+  const wm = document.getElementById('waveMove');
+  wm.style.animationDuration = Math.max(2.2, 7 - H/14)+'s';
+}
+hR.addEventListener('input',updSim); lR.addEventListener('input',updSim); updSim();
+
+/* ---------- quiz ---------- */
+const QUIZ = [
+ {q:'Аварія, що спричинила загибель людей і значні збитки, називається…',o:['інцидентом','катастрофою','відмовою','стихійним лихом'],a:1,e:'Катастрофа — це аварія з людськими жертвами та тяжкими наслідками, що виходить за межі можливостей об’єкта щодо ліквідації.'},
+ {q:'Одиниця вимірювання надлишкового тиску ударної хвилі:',o:['децибел','грей','кілопаскаль','зіверт'],a:2,e:'ΔP вимірюють у паскалях і кілопаскалях: 10 кПа — б’ється скло, ≥100 кПа — повне руйнування.'},
+ {q:'Еквівалентна доза іонізуючого випромінювання вимірюється у:',o:['греях','бекерелях','зівертах','рентгенах'],a:2,e:'Зіверт (Зв) враховує біологічний ефект: поглинена доза в греях × коефіцієнт якості випромінювання.'},
+ {q:'Хлор — це газ:',o:['безбарвний, легший за повітря','зеленувато-жовтий, важчий за повітря','жовтий, легший за повітря','безбарвний, важчий за повітря'],a:1,e:'Cl₂ важчий за повітря, тому стелиться по землі та накопичується в підвалах і нижніх поверхах.'},
+ {q:'Скільки існує класів небезпечних вантажів за ДОПНВ?',o:['5','7','9','12'],a:2,e:'9 класів: від вибухових матеріалів (1) до «інших небезпечних» (9).'},
+ {q:'Номер ООН на помаранчевій таблиці ідентифікує:',o:['транспортний засіб','небезпечну речовину','водія','маршрут'],a:1,e:'Номер ООН — унікальний ідентифікатор речовини (бензин — 1203, хлор — 1017), за ним рятувальники знаходять аварійну картку.'},
+ {q:'Перша цифра КЕН вказує на:',o:['країну реєстрації','основний вид небезпеки','масу вантажу','клас дороги'],a:1,e:'2 — гази, 3 — легкозаймисті рідини, 6 — токсичні, 8 — корозійні; подвоєння цифри означає підвищену небезпеку.'},
+ {q:'Орієнтовна швидкість хвилі прориву при висоті греблі 25 м:',o:['≈ 5 м/с','≈ 16 м/с','≈ 50 м/с','≈ 2 м/с'],a:1,e:'v ≈ √(g·H) = √(9,81·25) ≈ 15,7 м/с, тобто близько 56 км/год — часу на евакуацію лишаються хвилини.'},
+ {q:'Під час викиду аміаку безпечніше перебувати:',o:['у підвальних приміщеннях','на верхніх поверхах і відкритих низинах','у ярах','на проміжних поверхах з закритими вікнами без захисту'],a:1,e:'NH₃ легший за повітря й піднімається вгору, тому ховаються на нижніх поверхах/у підвалах; навпаки, верхні поверхи — безпечніші від хмари, але питання перевіряє знання фізичної властивості: аміак накопичується у верхніх шарах.'},
+ {q:'LD₅₀ означає:',o:['мінімально відчутну дозу','медіанну летальну дозу','гранично допустиму концентрацію','максимальну робочу дозу'],a:1,e:'LD₅₀ — доза, що спричиняє загибель 50 % піддослідних тварин; ключовий показник токсичності речовини.'},
+ {q:'Повне руйнування промислових будівель настає при ΔP:',o:['≥ 1 кПа','≥ 10 кПа','≥ 30 кПа','≥ 100 кПа'],a:3,e:'≥100 кПа — суцільні руйнування; 50 кПа — повне руйнування типових промислових будівель.'}
+];
+const quizArea = document.getElementById('quizArea');
+let qi = 0, score = 0;
+function renderQ(){
+  const q = QUIZ[qi];
+  quizArea.innerHTML =
+    '<div class="q-dots">'+QUIZ.map((_,i)=>'<i class="'+(i<qi?'done':i===qi?'cur':'')+'"></i>').join('')+'</div>'+
+    '<div class="q-meta">Питання '+(qi+1)+' / '+QUIZ.length+' · правильно: '+score+'</div>'+
+    '<div class="q-text">'+q.q+'</div>'+
+    q.o.map((o,i)=>'<button class="q-opt" data-i="'+i+'">'+o+'</button>').join('')+
+    '<div class="q-ex" id="qex"></div>'+
+    '<div class="q-foot"><span class="mono small" style="color:#8a8371">Обери одну відповідь</span><button class="btn dark" id="qnext" disabled>Далі →</button></div>';
+  quizArea.querySelectorAll('.q-opt').forEach(b=>b.addEventListener('click',()=>{
+    const pick = +b.dataset.i;
+    quizArea.querySelectorAll('.q-opt').forEach(x=>x.disabled = true);
+    quizArea.querySelector('[data-i="'+q.a+'"]').classList.add('good');
+    if(pick===q.a){ score++; b.classList.add('good'); }
+    else b.classList.add('bad');
+    const ex = document.getElementById('qex');
+    ex.textContent = (pick===q.a?'✔ Правильно. ':'✘ Неправильно. ') + q.e;
+    ex.classList.add('show');
+    const nx = document.getElementById('qnext');
+    nx.disabled = false;
+    nx.textContent = qi===QUIZ.length-1 ? 'Результат' : 'Далі →';
+  }));
+}
+function renderResult(){
+  let v;
+  if(score>=10) v='Відмінно! Матеріал засвоєно повністю.';
+  else if(score>=9) v='Відмінно!';
+  else if(score>=7) v='Добре — поріг складання пройдено.';
+  else if(score>=5) v='Задовільно, але варто повторити матеріал.';
+  else v='Не складено. Перегляньте розділи лекції ще раз.';
+  quizArea.innerHTML =
+    '<div class="q-score"><div class="big">'+score+'<span style="font-size:.4em;color:#8a8371"> / '+QUIZ.length+'</span></div>'+
+    '<div class="verdict">'+v+'</div>'+
+    '<button class="btn dark" id="qretry">Спробувати ще раз</button></div>';
+  document.getElementById('qretry').addEventListener('click',()=>{ qi=0; score=0; renderQ(); });
+}
+renderQ();
+quizArea.addEventListener('click',e=>{ if(e.target.id==='qnext'){ qi++; qi<QUIZ.length ? renderQ() : renderResult(); } });
+
+/* ---------- glossary ---------- */
+const GLOSS = [
+ ['Аварія','Небезпечна подія на об’єкті, що порушує виробничий процес і спричиняє пошкодження обладнання чи споруд без масової загибелі людей.'],
+ ['Катастрофа','Велика аварія з людськими жертвами, значними матеріальними збитками і тяжкими наслідками для довкілля.'],
+ ['ПНО','Потенційно-небезпечний об’єкт — об’єкт, аварія на якому може спричинити загибель людей, ураження та забруднення довкілля.'],
+ ['СДОР','Сильнодіюча отруйна речовина — хімічна речовина, що при викиді здатна спричинити масове ураження людей (хлор, аміак).'],
+ ['Ударна хвиля','Область різкого стиснення середовища, що поширюється від вибуху; головний параметр — надлишковий тиск ΔP, кПа.'],
+ ['Поглинена доза','Енергія іонізуючого випромінювання, поглинута одиницею маси речовини; вимірюється у греях (Гр).'],
+ ['Еквівалентна доза','Поглинена доза з урахуванням біологічної ефективності випромінювання; вимірюється у зівертах (Зв).'],
+ ['LD₅₀','Медіанна летальна доза — доза речовини, що спричиняє загибель 50 % піддослідних організмів; показник токсичності.'],
+ ['ДОПНВ (ADR)','Європейська угода про міжнародне дорожнє перевезення небезпечних вантажів: вимоги до транспорту, маркування, документів.'],
+ ['Номер ООН','Чотиризначний код для ідентифікації небезпечної речовини (бензин — 1203, хлор — 1017, аміак — 1005).'],
+ ['Хвиля прориву','Хвиля, що утворюється при раптовому прориві греблі; уражає гідродинамічним ударом і затопленням.'],
+ ['ГДНО','Гідродинамічно-небезпечний об’єкт: гребля, дамба, водосховище, канал, водозабір.']
+];
+const gloss = document.getElementById('gloss');
+GLOSS.forEach(([t,d],i)=>{
+  const b = document.createElement('button');
+  b.className = 'flip reveal'+(i%4?' d'+(i%4):'');
+  b.setAttribute('aria-label','Визначення терміну '+t);
+  b.innerHTML = '<div class="flip-in"><div class="face f"><b>'+t+'</b><span>натисни для визначення</span></div><div class="face b">'+d+'</div></div>';
+  b.addEventListener('click',()=>b.classList.toggle('on'));
+  gloss.appendChild(b);
+  ro.observe(b);
+});
+</script>
+</body>
+</html>
